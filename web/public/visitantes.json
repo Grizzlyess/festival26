@@ -300,16 +300,16 @@
     ],
     "gastoPorDia": [
       {
+        "label": "Até R$ 50,00",
+        "value": 253
+      },
+      {
         "label": "De R$ 51,00 a R$ 100,00",
-        "value": 435
+        "value": 437
       },
       {
         "label": "De R$ 101,00 a R$ 200,00",
         "value": 308
-      },
-      {
-        "label": "Até R$ 50,00",
-        "value": 253
       },
       {
         "label": "De R$ 201,00 a R$ 500,00",
@@ -318,27 +318,11 @@
       {
         "label": "Mais de R$ 500,00",
         "value": 127
-      },
-      {
-        "label": "De R$ 51,00 a R$ 100,01",
-        "value": 1
-      },
-      {
-        "label": "De R$ 51,00 a R$ 100,02",
-        "value": 1
       }
     ],
     "comoConheceu": [
       {
-        "label": "Redes sociais (Facebook",
-        "value": 1026
-      },
-      {
-        "label": "Instagram",
-        "value": 1026
-      },
-      {
-        "label": "etc.)",
+        "label": "Redes sociais (Facebook, Instagram, etc.)",
         "value": 1026
       },
       {
