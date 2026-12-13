@@ -1,28 +1,38 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import ChartCard from './components/ChartCard.vue'
 
-const dados = ref(null)
+const dadosVisitantes = ref(null)
+const dadosEmpreendedores = ref(null)
+const publicoAtivo = ref('visitantes') // 'visitantes' | 'empreendedores'
 const abaAtiva = ref('experiencia')
 
 const CORES = ['#d97706', '#0d9488', '#ea580c', '#2563eb', '#9333ea', '#16a34a', '#e11d48']
 
 onMounted(async () => {
-  const res = await fetch('/visitantes.json')
-  dados.value = await res.json()
+  const resVis = await fetch('/visitantes.json')
+  dadosVisitantes.value = await resVis.json()
+
+  // Quando você gerar o empreendedores.json, ele carrega automaticamente aqui
+  try {
+    const resEmp = await fetch('/empreendedores.json')
+    if (resEmp.ok) dadosEmpreendedores.value = await resEmp.json()
+  } catch {
+    // Ainda não gerado
+  }
 })
 
-// Helpers para montar gráficos ECharts
-const barHorizontal = (lista, cor = '#d97706', limite = 10) => {
+// Para rankings (ordena do maior para o menor no topo)
+const barRanking = (lista, cor = '#d97706', limite = 10) => {
   const itens = [...(lista || [])].slice(0, limite).reverse()
   return {
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    grid: { left: 12, right: 28, top: 8, bottom: 8, containLabel: true },
+    grid: { left: 12, right: 32, top: 8, bottom: 8, containLabel: true },
     xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
     yAxis: {
       type: 'category',
       data: itens.map((i) => i.label),
-      axisLabel: { width: 150, overflow: 'truncate', color: '#44403c' },
+      axisLabel: { width: 170, overflow: 'truncate', color: '#44403c' },
     },
     series: [
       {
@@ -35,6 +45,50 @@ const barHorizontal = (lista, cor = '#d97706', limite = 10) => {
   }
 }
 
+// Para escalas progressivas (faixa etária, renda, gasto, escolaridade) — mantém a ordem exata de cima pra baixo
+const barProgressiva = (lista, cor = '#ea580c') => {
+  const itens = [...(lista || [])].reverse()
+  return {
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: 12, right: 32, top: 8, bottom: 8, containLabel: true },
+    xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
+    yAxis: {
+      type: 'category',
+      data: itens.map((i) => i.label),
+      axisLabel: { width: 170, overflow: 'truncate', color: '#44403c' },
+    },
+    series: [
+      {
+        type: 'bar',
+        data: itens.map((i) => i.value),
+        itemStyle: { color: cor, borderRadius: [0, 6, 6, 0] },
+        label: { show: true, position: 'right', color: '#57534e', fontSize: 12 },
+      },
+    ],
+  }
+}
+
+// Barras verticais (ideal para Dias de visita: 1, 2, 3 dias)
+const barVertical = (lista, cor = '#0d9488', sufixo = '') => ({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 16, right: 16, top: 24, bottom: 24, containLabel: true },
+  xAxis: {
+    type: 'category',
+    data: (lista || []).map((i) => `${i.label}${sufixo}`),
+    axisLabel: { color: '#44403c' },
+  },
+  yAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
+  series: [
+    {
+      type: 'bar',
+      barMaxWidth: 56,
+      data: (lista || []).map((i) => i.value),
+      itemStyle: { color: cor, borderRadius: [6, 6, 0, 0] },
+      label: { show: true, position: 'top', color: '#57534e', fontSize: 12 },
+    },
+  ],
+})
+
 const donut = (lista) => ({
   color: CORES,
   tooltip: { trigger: 'item', formatter: '{b}: <b>{c}</b> ({d}%)' },
@@ -42,8 +96,8 @@ const donut = (lista) => ({
   series: [
     {
       type: 'pie',
-      radius: ['45%', '72%'],
-      center: ['50%', '43%'],
+      radius: ['45%', '70%'],
+      center: ['50%', '40%'],
       itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
       label: { show: false },
       data: (lista || []).map((i) => ({ name: i.label, value: i.value })),
@@ -53,7 +107,7 @@ const donut = (lista) => ({
 
 const imprimir = () => window.print()
 
-const abas = [
+const abasVisitantes = [
   { id: 'experiencia', label: 'Experiência & Economia' },
   { id: 'perfil', label: 'Perfil do Público' },
   { id: 'turismo', label: 'Turismo & Hospedagem' },
@@ -71,52 +125,82 @@ const abas = [
             Relatório Interativo • 2026
           </span>
           <h1 class="text-xl sm:text-2xl font-bold text-stone-900">
-            Festival Gastronômico — Visitantes
+            Festival Gastronômico e Cultural de Aracati
           </h1>
         </div>
-        <button
-          @click="imprimir"
-          class="print:hidden px-4 py-2 text-sm font-medium rounded-full bg-stone-900 text-white hover:bg-stone-700 transition cursor-pointer"
-        >
-          Salvar PDF
-        </button>
+
+        <div class="print:hidden flex items-center gap-3">
+          <!-- Seletor Principal: Visitantes x Empreendedores -->
+          <div class="bg-stone-100 p-1 rounded-full flex text-sm font-medium">
+            <button
+              @click="publicoAtivo = 'visitantes'"
+              :class="[
+                'px-3.5 py-1.5 rounded-full transition cursor-pointer',
+                publicoAtivo === 'visitantes'
+                  ? 'bg-white text-stone-900 shadow-sm'
+                  : 'text-stone-600 hover:text-stone-900',
+              ]"
+            >
+              Visitantes
+            </button>
+            <button
+              @click="publicoAtivo = 'empreendedores'"
+              :class="[
+                'px-3.5 py-1.5 rounded-full transition cursor-pointer',
+                publicoAtivo === 'empreendedores'
+                  ? 'bg-white text-stone-900 shadow-sm'
+                  : 'text-stone-600 hover:text-stone-900',
+              ]"
+            >
+              Empreendedores
+            </button>
+          </div>
+
+          <button
+            @click="imprimir"
+            class="px-4 py-2 text-sm font-medium rounded-full bg-stone-900 text-white hover:bg-stone-700 transition cursor-pointer"
+          >
+            Salvar PDF
+          </button>
+        </div>
       </div>
     </header>
 
-    <main v-if="dados" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+    <!-- RELATÓRIO DE VISITANTES -->
+    <main v-if="publicoAtivo === 'visitantes' && dadosVisitantes" class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
       <!-- Big Numbers -->
       <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-sm">
           <p class="text-xs font-medium text-stone-500">Total de Entrevistados</p>
           <p class="text-3xl font-bold text-stone-900 mt-1">
-            {{ dados.resumo.totalVisitantes.toLocaleString('pt-BR') }}
+            {{ dadosVisitantes.resumo.totalVisitantes.toLocaleString('pt-BR') }}
           </p>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-sm">
           <p class="text-xs font-medium text-stone-500">Recomendariam com certeza</p>
           <p class="text-3xl font-bold text-emerald-600 mt-1">
-            {{ dados.resumo.percentualRecomendaria }}%
+            {{ dadosVisitantes.resumo.percentualRecomendaria }}%
           </p>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-sm">
           <p class="text-xs font-medium text-stone-500">Pretendem retornar</p>
           <p class="text-3xl font-bold text-amber-600 mt-1">
-            {{ dados.resumo.percentualRetornaria }}%
+            {{ dadosVisitantes.resumo.percentualRetornaria }}%
           </p>
         </div>
         <div class="bg-white p-5 rounded-2xl border border-stone-200/80 shadow-sm">
           <p class="text-xs font-medium text-stone-500">Visitantes hospedados</p>
           <p class="text-3xl font-bold text-sky-600 mt-1">
-            {{ dados.resumo.percentualHospedados }}%
+            {{ dadosVisitantes.resumo.percentualHospedados }}%
           </p>
-          <p class="text-xs text-stone-400 mt-0.5">{{ dados.resumo.totalHospedados }} pessoas</p>
+          <p class="text-xs text-stone-400 mt-0.5">{{ dadosVisitantes.resumo.totalHospedados }} pessoas</p>
         </div>
       </section>
 
-      <!-- Navegação -->
+      <!-- Sub-abas de Visitantes -->
       <nav class="print:hidden flex flex-wrap gap-2">
         <button
-          v-for="aba in abas"
+          v-for="aba in abasVisitantes"
           :key="aba.id"
           @click="abaAtiva = aba.id"
           :class="[
@@ -130,85 +214,127 @@ const abas = [
         </button>
       </nav>
 
-      <!--  Experiência -->
+      <!-- ABA 1: Experiência & Economia -->
       <section v-if="abaAtiva === 'experiencia'" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <ChartCard
           title="O que os visitantes mais gostaram"
           subtitle="Múltipla escolha — total de menções"
-          :option="barHorizontal(dados.experiencia.aspectosGostou, '#d97706')"
+          :option="barRanking(dadosVisitantes.experiencia.aspectosGostou, '#d97706')"
         />
         <ChartCard
           title="Como conheceram o festival"
           subtitle="Principais canais de divulgação"
-          :option="barHorizontal(dados.experiencia.comoConheceu, '#0d9488')"
+          :option="barRanking(dadosVisitantes.experiencia.comoConheceu, '#0d9488')"
         />
         <ChartCard
           title="Gasto médio por dia"
-          :option="barHorizontal(dados.experiencia.gastoPorDia, '#ea580c')"
+          subtitle="Ordem progressiva por faixa de valor"
+          :option="barProgressiva(dadosVisitantes.experiencia.gastoPorDia, '#ea580c')"
         />
         <ChartCard
+          title="Quantidade de dias de visita"
+          :option="barVertical(dadosVisitantes.experiencia.diasVisita, '#0284c7', ' dia(s)')"
+        />
+        <ChartCard
+          title="Pretende retornar nas próximas edições?"
+          :option="donut(dadosVisitantes.experiencia.pretendeRetornar)"
+        />
+        <ChartCard
+          title="Recomendaria o festival?"
+          :option="donut(dadosVisitantes.experiencia.recomendaria)"
+        />
+        <ChartCard
+          class="lg:col-span-2"
           title="Iniciativa de restrição de garrafas"
-          subtitle="Avaliação dos visitantes"
-          :option="donut(dados.experiencia.iniciativaGarrafas)"
+          subtitle="Avaliação dos visitantes sobre a medida"
+          :option="barRanking(dadosVisitantes.experiencia.iniciativaGarrafas, '#16a34a')"
         />
       </section>
 
-      <!--  Perfil -->
+      <!-- ABA 2: Perfil do Público -->
       <section v-if="abaAtiva === 'perfil'" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <ChartCard
           title="Principais cidades de origem"
           subtitle="Top 10 cidades"
-          :option="barHorizontal(dados.perfil.topCidades, '#2563eb', 10)"
+          :option="barRanking(dadosVisitantes.perfil.topCidades, '#2563eb', 10)"
         />
         <ChartCard
           title="Faixa etária"
-          :option="barHorizontal(dados.perfil.faixaEtaria, '#9333ea')"
+          :option="barProgressiva(dadosVisitantes.perfil.faixaEtaria, '#9333ea')"
         />
-        <ChartCard title="Gênero" :option="donut(dados.perfil.genero)" />
+        <ChartCard
+          title="Gênero"
+          :option="donut(dadosVisitantes.perfil.genero)"
+        />
+        <ChartCard
+          title="Estado civil"
+          :option="donut(dadosVisitantes.perfil.estadoCivil)"
+        />
         <ChartCard
           title="Renda familiar"
-          :option="barHorizontal(dados.perfil.renda, '#16a34a')"
+          :option="barProgressiva(dadosVisitantes.perfil.renda, '#16a34a')"
+        />
+        <ChartCard
+          title="Escolaridade"
+          :option="barProgressiva(dadosVisitantes.perfil.escolaridade, '#0d9488')"
         />
       </section>
 
-      <!--  Turismo -->
+      <!-- ABA 3: Turismo & Hospedagem -->
       <section v-if="abaAtiva === 'turismo'" class="space-y-6">
         <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p class="text-sm font-semibold text-amber-900">Recorte de Turismo & Hospedagem</p>
             <p class="text-xs text-amber-800/80 mt-0.5">
-              Dados calculados sobre os {{ dados.resumo.totalHospedados }} visitantes que se hospedaram na região.
+              Dados calculados sobre os {{ dadosVisitantes.resumo.totalHospedados }} visitantes que se hospedaram na região.
             </p>
           </div>
           <div class="bg-white px-4 py-2 rounded-xl border border-amber-200 text-right">
             <p class="text-xs text-stone-500">Média por hospedagem</p>
             <p class="text-xl font-bold text-amber-700">
-              {{ dados.turismo.mediaPessoasHospedadas }} pessoas
+              {{ dadosVisitantes.turismo.mediaPessoasHospedadas }} pessoas
             </p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <ChartCard
+            title="Hospedou-se na região durante o festival?"
+            subtitle="Total geral de entrevistados (Sim x Não)"
+            :option="donut(dadosVisitantes.turismo.hospedado)"
+          />
+          <ChartCard
             title="Tipo de hospedagem"
-            :option="donut(dados.turismo.tipoHospedagem)"
+            subtitle="Apenas entre os visitantes hospedados"
+            :option="donut(dadosVisitantes.turismo.tipoHospedagem)"
           />
           <ChartCard
             title="Local da hospedagem"
-            :option="barHorizontal(dados.turismo.localHospedagem, '#0284c7')"
+            :option="barRanking(dadosVisitantes.turismo.localHospedagem, '#0284c7')"
+          />
+          <ChartCard
+            title="Quantidade de pessoas por hospedagem"
+            subtitle="Ordem progressiva"
+            :option="barProgressiva(dadosVisitantes.turismo.qtdPessoasHospedadas, '#0d9488')"
+          />
+          <ChartCard
+            class="lg:col-span-2"
+            title="Hotéis e pousadas mais citados"
+            subtitle="Respostas informadas no campo de hospedagem"
+            :option="barRanking(dadosVisitantes.turismo.principaisHoteis, '#d97706')"
           />
         </div>
       </section>
 
-      <!-- Sugestões -->
+      <!-- ABA 4: Sugestões -->
       <section v-if="abaAtiva === 'sugestoes'" class="space-y-4">
         <p class="text-sm text-stone-500">
-          Exibindo amostra de {{ dados.sugestoes.amostra.length }} de
-          <strong>{{ dados.sugestoes.totalValidas }}</strong> sugestões válidas coletadas.
+          Exibindo amostra de {{ dadosVisitantes.sugestoes.amostra.length }} de
+          <strong>{{ dadosVisitantes.sugestoes.totalValidas }}</strong> sugestões válidas coletadas.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           <blockquote
-            v-for="(texto, i) in dados.sugestoes.amostra"
+            v-for="(texto, i) in dadosVisitantes.sugestoes.amostra"
             :key="i"
             class="bg-white p-4 rounded-xl border border-stone-200/80 text-sm text-stone-700 shadow-sm"
           >
@@ -216,6 +342,16 @@ const abas = [
           </blockquote>
         </div>
       </section>
+    </main>
+
+    <!-- RELATÓRIO DE EMPREENDEDORES -->
+    <main v-else-if="publicoAtivo === 'empreendedores'" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12">
+      <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center space-y-2">
+        <h2 class="text-lg font-semibold text-stone-800">Relatório dos Empreendedores</h2>
+        <p class="text-sm text-stone-500">
+          EM BREVE!!!
+        </p>
+      </div>
     </main>
   </div>
 </template>

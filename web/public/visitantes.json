@@ -49,17 +49,13 @@
       {
         "label": "Viúvo(a)",
         "value": 28
-      },
-      {
-        "label": "Feminino",
-        "value": 16
-      },
-      {
-        "label": "Masculino",
-        "value": 4
       }
     ],
     "faixaEtaria": [
+      {
+        "label": "Menos de 18 anos",
+        "value": 105
+      },
       {
         "label": "18 a 24 anos",
         "value": 372
@@ -77,10 +73,6 @@
         "value": 174
       },
       {
-        "label": "Menos de 18 anos",
-        "value": 105
-      },
-      {
         "label": "55 a 64 anos",
         "value": 71
       },
@@ -91,24 +83,8 @@
     ],
     "escolaridade": [
       {
-        "label": "Ensino Superior Completo",
-        "value": 364
-      },
-      {
-        "label": "Ensino Médio Completo",
-        "value": 336
-      },
-      {
-        "label": "Ensino Superior Incompleto",
-        "value": 240
-      },
-      {
-        "label": "Pós-graduação (Especialização, Mestrado, Doutorado, etc.)",
-        "value": 191
-      },
-      {
-        "label": "Ensino Médio Incompleto",
-        "value": 108
+        "label": "Sem instrução",
+        "value": 7
       },
       {
         "label": "Ensino Fundamental Incompleto",
@@ -119,26 +95,38 @@
         "value": 27
       },
       {
-        "label": "Sem instrução",
-        "value": 7
+        "label": "Ensino Médio Incompleto",
+        "value": 108
+      },
+      {
+        "label": "Ensino Médio Completo",
+        "value": 336
+      },
+      {
+        "label": "Ensino Superior Incompleto",
+        "value": 240
+      },
+      {
+        "label": "Ensino Superior Completo",
+        "value": 364
+      },
+      {
+        "label": "Pós-graduação (Especialização, Mestrado, Doutorado, etc.)",
+        "value": 191
       }
     ],
     "renda": [
-      {
-        "label": "De 1 a 2 salários mínimos",
-        "value": 367
-      },
       {
         "label": "Até 1 salário mínimo",
         "value": 329
       },
       {
-        "label": "De 2 a 4 salários mínimos",
-        "value": 315
+        "label": "De 1 a 2 salários mínimos",
+        "value": 367
       },
       {
-        "label": "Prefiro não informar",
-        "value": 140
+        "label": "De 2 a 4 salários mínimos",
+        "value": 315
       },
       {
         "label": "De 4 a 6 salários mínimos",
@@ -151,6 +139,10 @@
       {
         "label": "Mais de 10 salários mínimos",
         "value": 20
+      },
+      {
+        "label": "Prefiro não informar",
+        "value": 140
       }
     ],
     "topCidades": [
@@ -217,6 +209,16 @@
     ]
   },
   "turismo": {
+    "hospedado": [
+      {
+        "label": "Não",
+        "value": 1178
+      },
+      {
+        "label": "Sim",
+        "value": 142
+      }
+    ],
     "tipoHospedagem": [
       {
         "label": "Casa de familiares/amigos",
@@ -255,6 +257,70 @@
       {
         "label": "Majorlândia",
         "value": 5
+      }
+    ],
+    "qtdPessoasHospedadas": [
+      {
+        "label": "1",
+        "value": 21
+      },
+      {
+        "label": "2",
+        "value": 49
+      },
+      {
+        "label": "3",
+        "value": 29
+      },
+      {
+        "label": "4",
+        "value": 23
+      },
+      {
+        "label": "5 ou mais",
+        "value": 16
+      }
+    ],
+    "principaisHoteis": [
+      {
+        "label": "Tob",
+        "value": 3
+      },
+      {
+        "label": "Canteiros",
+        "value": 3
+      },
+      {
+        "label": "Vista Mar",
+        "value": 2
+      },
+      {
+        "label": "Brisa Do Aracati",
+        "value": 2
+      },
+      {
+        "label": "Dona Mirtes",
+        "value": 2
+      },
+      {
+        "label": "Iguana",
+        "value": 2
+      },
+      {
+        "label": "Castelinho",
+        "value": 2
+      },
+      {
+        "label": "Paraíso",
+        "value": 1
+      },
+      {
+        "label": "La Goduria",
+        "value": 1
+      },
+      {
+        "label": "Falésias",
+        "value": 1
       }
     ],
     "mediaPessoasHospedadas": 2.4
