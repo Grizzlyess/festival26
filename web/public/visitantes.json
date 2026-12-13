@@ -10,47 +10,23 @@
     "genero": [
       {
         "label": "Feminino",
-        "value": 735
+        "value": 736
       },
       {
         "label": "Masculino",
         "value": 502
       },
       {
-        "label": "Prefiro não responder",
-        "value": 74
-      },
-      {
-        "label": "não binário",
+        "label": "Não binário",
         "value": 2
       },
       {
-        "label": "Bisexual",
-        "value": 1
+        "label": "Gênero fluido",
+        "value": 3
       },
       {
-        "label": "mulheres",
-        "value": 1
-      },
-      {
-        "label": "nicole.heloisa06@aluno.ifce.edu.br",
-        "value": 1
-      },
-      {
-        "label": "todos os dois",
-        "value": 1
-      },
-      {
-        "label": "osbdois",
-        "value": 1
-      },
-      {
-        "label": "pansexual",
-        "value": 1
-      },
-      {
-        "label": "todos",
-        "value": 1
+        "label": "Prefiro não informar",
+        "value": 0
       }
     ],
     "estadoCivil": [
