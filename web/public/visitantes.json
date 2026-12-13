@@ -1,0 +1,689 @@
+{
+  "resumo": {
+    "totalVisitantes": 1320,
+    "percentualRecomendaria": 89.8,
+    "percentualRetornaria": 87.0,
+    "totalHospedados": 142,
+    "percentualHospedados": 10.8
+  },
+  "perfil": {
+    "genero": [
+      {
+        "label": "Feminino",
+        "value": 735
+      },
+      {
+        "label": "Masculino",
+        "value": 502
+      },
+      {
+        "label": "Prefiro não responder",
+        "value": 74
+      },
+      {
+        "label": "não binário",
+        "value": 2
+      },
+      {
+        "label": "Bisexual",
+        "value": 1
+      },
+      {
+        "label": "mulheres",
+        "value": 1
+      },
+      {
+        "label": "nicole.heloisa06@aluno.ifce.edu.br",
+        "value": 1
+      },
+      {
+        "label": "todos os dois",
+        "value": 1
+      },
+      {
+        "label": "osbdois",
+        "value": 1
+      },
+      {
+        "label": "pansexual",
+        "value": 1
+      },
+      {
+        "label": "todos",
+        "value": 1
+      }
+    ],
+    "estadoCivil": [
+      {
+        "label": "Solteiro(a)",
+        "value": 713
+      },
+      {
+        "label": "Casado(a)",
+        "value": 393
+      },
+      {
+        "label": "Divorciado(a)",
+        "value": 83
+      },
+      {
+        "label": "União estável",
+        "value": 83
+      },
+      {
+        "label": "Viúvo(a)",
+        "value": 28
+      },
+      {
+        "label": "Feminino",
+        "value": 16
+      },
+      {
+        "label": "Masculino",
+        "value": 4
+      }
+    ],
+    "faixaEtaria": [
+      {
+        "label": "18 a 24 anos",
+        "value": 372
+      },
+      {
+        "label": "25 a 34 anos",
+        "value": 347
+      },
+      {
+        "label": "35 a 44 anos",
+        "value": 229
+      },
+      {
+        "label": "45 a 54 anos",
+        "value": 174
+      },
+      {
+        "label": "Menos de 18 anos",
+        "value": 105
+      },
+      {
+        "label": "55 a 64 anos",
+        "value": 71
+      },
+      {
+        "label": "65 anos ou mais",
+        "value": 22
+      }
+    ],
+    "escolaridade": [
+      {
+        "label": "Ensino Superior Completo",
+        "value": 364
+      },
+      {
+        "label": "Ensino Médio Completo",
+        "value": 336
+      },
+      {
+        "label": "Ensino Superior Incompleto",
+        "value": 240
+      },
+      {
+        "label": "Pós-graduação (Especialização, Mestrado, Doutorado, etc.)",
+        "value": 191
+      },
+      {
+        "label": "Ensino Médio Incompleto",
+        "value": 108
+      },
+      {
+        "label": "Ensino Fundamental Incompleto",
+        "value": 47
+      },
+      {
+        "label": "Ensino Fundamental Completo",
+        "value": 27
+      },
+      {
+        "label": "Sem instrução",
+        "value": 7
+      }
+    ],
+    "renda": [
+      {
+        "label": "De 1 a 2 salários mínimos",
+        "value": 367
+      },
+      {
+        "label": "Até 1 salário mínimo",
+        "value": 329
+      },
+      {
+        "label": "De 2 a 4 salários mínimos",
+        "value": 315
+      },
+      {
+        "label": "Prefiro não informar",
+        "value": 140
+      },
+      {
+        "label": "De 4 a 6 salários mínimos",
+        "value": 101
+      },
+      {
+        "label": "De 6 a 10 salários mínimos",
+        "value": 48
+      },
+      {
+        "label": "Mais de 10 salários mínimos",
+        "value": 20
+      }
+    ],
+    "topCidades": [
+      {
+        "label": "Aracati",
+        "value": 875
+      },
+      {
+        "label": "Fortaleza",
+        "value": 124
+      },
+      {
+        "label": "Fortim",
+        "value": 102
+      },
+      {
+        "label": "Icapuí",
+        "value": 60
+      },
+      {
+        "label": "Itaiçaba",
+        "value": 43
+      },
+      {
+        "label": "Mossoró",
+        "value": 7
+      },
+      {
+        "label": "Majorlândia",
+        "value": 5
+      },
+      {
+        "label": "Canoa Quebrada",
+        "value": 4
+      },
+      {
+        "label": "Russas",
+        "value": 4
+      },
+      {
+        "label": "São Paulo",
+        "value": 4
+      },
+      {
+        "label": "Beberibe",
+        "value": 4
+      },
+      {
+        "label": "Parajuru",
+        "value": 3
+      },
+      {
+        "label": "Cascavel",
+        "value": 3
+      },
+      {
+        "label": "Maracanaú",
+        "value": 3
+      },
+      {
+        "label": "Morada nova",
+        "value": 3
+      }
+    ]
+  },
+  "turismo": {
+    "tipoHospedagem": [
+      {
+        "label": "Casa de familiares/amigos",
+        "value": 95
+      },
+      {
+        "label": "Pousada",
+        "value": 31
+      },
+      {
+        "label": "Hotel",
+        "value": 7
+      },
+      {
+        "label": "Airbnb / Aluguel de temporada",
+        "value": 7
+      },
+      {
+        "label": "Outro",
+        "value": 1
+      }
+    ],
+    "localHospedagem": [
+      {
+        "label": "Aracati",
+        "value": 86
+      },
+      {
+        "label": "Canoa Quebrada",
+        "value": 40
+      },
+      {
+        "label": "Outro",
+        "value": 7
+      },
+      {
+        "label": "Majorlândia",
+        "value": 5
+      }
+    ],
+    "mediaPessoasHospedadas": 2.4
+  },
+  "experiencia": {
+    "diasVisita": [
+      {
+        "label": "3",
+        "value": 618
+      },
+      {
+        "label": "2",
+        "value": 417
+      },
+      {
+        "label": "1",
+        "value": 285
+      }
+    ],
+    "gastoPorDia": [
+      {
+        "label": "De R$ 51,00 a R$ 100,00",
+        "value": 435
+      },
+      {
+        "label": "De R$ 101,00 a R$ 200,00",
+        "value": 308
+      },
+      {
+        "label": "Até R$ 50,00",
+        "value": 253
+      },
+      {
+        "label": "De R$ 201,00 a R$ 500,00",
+        "value": 195
+      },
+      {
+        "label": "Mais de R$ 500,00",
+        "value": 127
+      },
+      {
+        "label": "De R$ 51,00 a R$ 100,01",
+        "value": 1
+      },
+      {
+        "label": "De R$ 51,00 a R$ 100,02",
+        "value": 1
+      }
+    ],
+    "comoConheceu": [
+      {
+        "label": "Redes sociais (Facebook",
+        "value": 1026
+      },
+      {
+        "label": "Instagram",
+        "value": 1026
+      },
+      {
+        "label": "etc.)",
+        "value": 1026
+      },
+      {
+        "label": "Amigos ou familiares",
+        "value": 510
+      },
+      {
+        "label": "Em outros eventos",
+        "value": 108
+      },
+      {
+        "label": "Pesquisando na internet",
+        "value": 73
+      },
+      {
+        "label": "Anúncios na TV",
+        "value": 69
+      },
+      {
+        "label": "Rádio",
+        "value": 50
+      },
+      {
+        "label": "Panfletos ou materiais impressos",
+        "value": 45
+      },
+      {
+        "label": "Sites ou blogs de turismo",
+        "value": 42
+      },
+      {
+        "label": "Através de hotéis/pousadas",
+        "value": 13
+      },
+      {
+        "label": "Moradora",
+        "value": 5
+      },
+      {
+        "label": "morador",
+        "value": 5
+      },
+      {
+        "label": "Trabalho",
+        "value": 3
+      },
+      {
+        "label": "moradora",
+        "value": 2
+      },
+      {
+        "label": "Morador",
+        "value": 2
+      },
+      {
+        "label": "sou da cidade",
+        "value": 2
+      },
+      {
+        "label": "já conhecia",
+        "value": 2
+      },
+      {
+        "label": "já trabalhei",
+        "value": 1
+      },
+      {
+        "label": "trabalho",
+        "value": 1
+      },
+      {
+        "label": "Morando na cidade",
+        "value": 1
+      },
+      {
+        "label": "trabalhou no festival",
+        "value": 1
+      },
+      {
+        "label": "fez parte do festival",
+        "value": 1
+      },
+      {
+        "label": "Já é cultura!",
+        "value": 1
+      },
+      {
+        "label": "na cidade mesmo",
+        "value": 1
+      },
+      {
+        "label": "da própria cidade",
+        "value": 1
+      },
+      {
+        "label": "mora na cidade",
+        "value": 1
+      },
+      {
+        "label": "mora aqui",
+        "value": 1
+      },
+      {
+        "label": "é da cidade",
+        "value": 1
+      },
+      {
+        "label": "morador da cidade",
+        "value": 1
+      },
+      {
+        "label": "Já participei",
+        "value": 1
+      },
+      {
+        "label": "morador em aracati",
+        "value": 1
+      },
+      {
+        "label": "Eu moro aq ne kkkkk",
+        "value": 1
+      },
+      {
+        "label": "do lado de casa",
+        "value": 1
+      },
+      {
+        "label": "Pessoalmente",
+        "value": 1
+      },
+      {
+        "label": "moro na cidade",
+        "value": 1
+      },
+      {
+        "label": "amigos",
+        "value": 1
+      },
+      {
+        "label": "através fo meu trablho",
+        "value": 1
+      }
+    ],
+    "aspectosGostou": [
+      {
+        "label": "Infraestrutura",
+        "value": 953
+      },
+      {
+        "label": "Programação/Atrações",
+        "value": 727
+      },
+      {
+        "label": "Localização",
+        "value": 491
+      },
+      {
+        "label": "Hospitalidade",
+        "value": 353
+      },
+      {
+        "label": "Qualidade dos produtos e serviços",
+        "value": 353
+      },
+      {
+        "label": "Segurança",
+        "value": 340
+      },
+      {
+        "label": "Limpeza",
+        "value": 307
+      },
+      {
+        "label": "Valores",
+        "value": 178
+      },
+      {
+        "label": "Comida",
+        "value": 7
+      },
+      {
+        "label": "alimentação",
+        "value": 3
+      },
+      {
+        "label": "Cultura",
+        "value": 2
+      },
+      {
+        "label": "Espaço infantil",
+        "value": 2
+      },
+      {
+        "label": "belos casarões",
+        "value": 1
+      },
+      {
+        "label": "o patrimônio histórico",
+        "value": 1
+      },
+      {
+        "label": "Aspectos turísticos da cidade",
+        "value": 1
+      },
+      {
+        "label": "Setor infantil",
+        "value": 1
+      },
+      {
+        "label": "Ambiente infantil",
+        "value": 1
+      },
+      {
+        "label": "Setor de crianças.",
+        "value": 1
+      },
+      {
+        "label": "Diversidade de Alimentos",
+        "value": 1
+      },
+      {
+        "label": "comida",
+        "value": 1
+      },
+      {
+        "label": "comida e degustações",
+        "value": 1
+      },
+      {
+        "label": "cultura/folcloro",
+        "value": 1
+      },
+      {
+        "label": "arte",
+        "value": 1
+      },
+      {
+        "label": "pizza",
+        "value": 1
+      },
+      {
+        "label": "Teatro",
+        "value": 1
+      },
+      {
+        "label": "as músicas",
+        "value": 1
+      },
+      {
+        "label": "espaço das artes",
+        "value": 1
+      },
+      {
+        "label": "Espaço para as crianças",
+        "value": 1
+      },
+      {
+        "label": "cultura",
+        "value": 1
+      }
+    ],
+    "pretendeRetornar": [
+      {
+        "label": "Sim, com certeza",
+        "value": 1149
+      },
+      {
+        "label": "Talvez, dependendo da programação",
+        "value": 161
+      },
+      {
+        "label": "Não tenho certeza",
+        "value": 10
+      }
+    ],
+    "recomendaria": [
+      {
+        "label": "Sim, com certeza",
+        "value": 1186
+      },
+      {
+        "label": "Talvez, dependendo da pessoa",
+        "value": 131
+      },
+      {
+        "label": "Não, não recomendaria",
+        "value": 3
+      }
+    ],
+    "iniciativaGarrafas": [
+      {
+        "label": "Concordo totalmente",
+        "value": 1196
+      },
+      {
+        "label": "Concordo parcialmente",
+        "value": 89
+      },
+      {
+        "label": "Não concordo, mas entendo o motivo",
+        "value": 17
+      },
+      {
+        "label": "Não concordo",
+        "value": 12
+      },
+      {
+        "label": "Não tenho opinião formada",
+        "value": 6
+      }
+    ]
+  },
+  "sugestoes": {
+    "totalValidas": 717,
+    "amostra": [
+      "mais lixeiras",
+      "Espaço central dedicado ao artesanato",
+      "mais lixeiras",
+      "Espaço central dedicado ao artesanato",
+      "Eu gostei do festival, eu surda deficiência auditiva acessibilidade importante.",
+      "Mais informações sobre as comidas.",
+      "amo o festival nota 10, está perfeito como sempre",
+      "acho que ja e bem organizado e com uma boa infraestrutura,não tenho nada a acrescentar",
+      "Estou satisfeita com a edição, sempre está melhorando.",
+      "Estou satisfeito com essa edição",
+      "Está ótimo.",
+      "tudo muito bom",
+      "estou satisfeita",
+      "infraestrutura mais adequada.",
+      "Valores dos produtos mais visíveis.",
+      "Mais iniciativas em relação a sua pesquisa. Muito importante.",
+      "Horários dos shows mais cedo e pontuias.",
+      "nenhuma",
+      "dar mais visibilidade a artistas e músicos locais",
+      "Sem sugestões.",
+      "cantores melhores",
+      "nenhuma",
+      "Sem sugestões.",
+      "que a restrição a vidros se aplicassem a todos os estendes, assim como para ambulantes",
+      "Sem sugestões.",
+      "Trazer o estande de culinária",
+      "Sem sugestões.",
+      "estender mais o festival",
+      "ampliar os stands para comércio de outro estados",
+      "mais espaço"
+    ]
+  }
+}
