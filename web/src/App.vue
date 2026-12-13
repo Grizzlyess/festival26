@@ -2,6 +2,7 @@
 import { ref, onMounted } from 'vue'
 import ChartCard from './components/ChartCard.vue'
 
+
 const dadosVisitantes = ref(null)
 const dadosEmpreendedores = ref(null)
 const publicoAtivo = ref('visitantes') // 'visitantes' | 'empreendedores'
@@ -13,7 +14,6 @@ onMounted(async () => {
   const resVis = await fetch('/visitantes.json')
   dadosVisitantes.value = await resVis.json()
 
-  // Quando você gerar o empreendedores.json, ele carrega automaticamente aqui
   try {
     const resEmp = await fetch('/empreendedores.json')
     if (resEmp.ok) dadosEmpreendedores.value = await resEmp.json()
@@ -22,7 +22,7 @@ onMounted(async () => {
   }
 })
 
-// Para rankings (ordena do maior para o menor no topo)
+
 const barRanking = (lista, cor = '#d97706', limite = 10) => {
   const itens = [...(lista || [])].slice(0, limite).reverse()
   return {
@@ -45,7 +45,7 @@ const barRanking = (lista, cor = '#d97706', limite = 10) => {
   }
 }
 
-// Para escalas progressivas (faixa etária, renda, gasto, escolaridade) — mantém a ordem exata de cima pra baixo
+
 const barProgressiva = (lista, cor = '#ea580c') => {
   const itens = [...(lista || [])].reverse()
   return {
@@ -68,7 +68,6 @@ const barProgressiva = (lista, cor = '#ea580c') => {
   }
 }
 
-// Barras verticais (ideal para Dias de visita: 1, 2, 3 dias)
 const barVertical = (lista, cor = '#0d9488', sufixo = '') => ({
   tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
   grid: { left: 16, right: 16, top: 24, bottom: 24, containLabel: true },
@@ -327,19 +326,42 @@ const abasVisitantes = [
       </section>
 
       <!-- ABA 4: Sugestões -->
-      <section v-if="abaAtiva === 'sugestoes'" class="space-y-4">
-        <p class="text-sm text-stone-500">
-          Exibindo amostra de {{ dadosVisitantes.sugestoes.amostra.length }} de
-          <strong>{{ dadosVisitantes.sugestoes.totalValidas }}</strong> sugestões válidas coletadas.
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <blockquote
-            v-for="(texto, i) in dadosVisitantes.sugestoes.amostra"
-            :key="i"
-            class="bg-white p-4 rounded-xl border border-stone-200/80 text-sm text-stone-700 shadow-sm"
-          >
-            “{{ texto }}”
-          </blockquote>
+      <section v-if="abaAtiva === 'sugestoes'" class="space-y-6">
+        <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold text-emerald-900">Elogios & Satisfação Espontânea</p>
+            <p class="text-xs text-emerald-800/80 mt-0.5">
+              Visitantes que usaram o campo aberto apenas para elogiar ou declarar satisfação com o festival.
+            </p>
+          </div>
+          <div class="bg-white px-4 py-2 rounded-xl border border-emerald-200 text-right">
+            <p class="text-xs text-stone-500">Total de elogios</p>
+            <p class="text-xl font-bold text-emerald-700">
+              {{ dadosVisitantes.sugestoes.totalElogios }} respostas
+            </p>
+          </div>
+        </div>
+
+        <ChartCard
+          title="Principais temas das sugestões de melhoria"
+          subtitle="Agrupamento temático das respostas abertas (uma resposta pode citar mais de um tema)"
+          :option="barRanking(dadosVisitantes.sugestoes.temas, '#d97706', 12)"
+        />
+
+        <div class="space-y-3">
+          <p class="text-sm text-stone-500">
+            Amostra de relatos coletados ({{ dadosVisitantes.sugestoes.amostra.length }} de
+            <strong>{{ dadosVisitantes.sugestoes.totalValidas }}</strong>):
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <blockquote
+              v-for="(texto, i) in dadosVisitantes.sugestoes.amostra"
+              :key="i"
+              class="bg-white p-4 rounded-xl border border-stone-200/80 text-sm text-stone-700 shadow-sm"
+            >
+              “{{ texto }}”
+            </blockquote>
+          </div>
         </div>
       </section>
     </main>

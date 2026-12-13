@@ -678,38 +678,79 @@
     ]
   },
   "sugestoes": {
-    "totalValidas": 717,
+    "totalValidas": 461,
+    "totalElogios": 190,
+    "temas": [
+      {
+        "label": "Atrações & Programação Cultural",
+        "value": 122
+      },
+      {
+        "label": "Infraestrutura, Espaço & Conforto",
+        "value": 95
+      },
+      {
+        "label": "Preços & Valores",
+        "value": 69
+      },
+      {
+        "label": "Banheiros",
+        "value": 64
+      },
+      {
+        "label": "Organização, Informação & Tecnologia",
+        "value": 50
+      },
+      {
+        "label": "Gastronomia, Bebidas & Degustação",
+        "value": 49
+      },
+      {
+        "label": "Limpeza, Lixeiras & Reciclagem",
+        "value": 48
+      },
+      {
+        "label": "Acessibilidade & Inclusão",
+        "value": 31
+      },
+      {
+        "label": "Duração & Frequência do Evento",
+        "value": 28
+      },
+      {
+        "label": "Segurança & Fiscalização",
+        "value": 13
+      },
+      {
+        "label": "Espaço Infantil / Kids",
+        "value": 11
+      }
+    ],
     "amostra": [
-      "mais lixeiras",
-      "Espaço central dedicado ao artesanato",
-      "mais lixeiras",
-      "Espaço central dedicado ao artesanato",
+      "Mais lixeiras.",
+      "Espaço central dedicado ao artesanato.",
       "Eu gostei do festival, eu surda deficiência auditiva acessibilidade importante.",
       "Mais informações sobre as comidas.",
-      "amo o festival nota 10, está perfeito como sempre",
-      "acho que ja e bem organizado e com uma boa infraestrutura,não tenho nada a acrescentar",
+      "Amo o festival nota 10, está perfeito como sempre.",
+      "Acho que já é bem organizado e com uma boa infraestrutura, não tenho nada a acrescentar.",
       "Estou satisfeita com a edição, sempre está melhorando.",
-      "Estou satisfeito com essa edição",
+      "Estou satisfeito com essa edição.",
       "Está ótimo.",
-      "tudo muito bom",
-      "estou satisfeita",
-      "infraestrutura mais adequada.",
+      "Tudo muito bom.",
+      "Estou satisfeita.",
+      "Infraestrutura mais adequada.",
       "Valores dos produtos mais visíveis.",
       "Mais iniciativas em relação a sua pesquisa. Muito importante.",
-      "Horários dos shows mais cedo e pontuias.",
-      "nenhuma",
-      "dar mais visibilidade a artistas e músicos locais",
-      "Sem sugestões.",
-      "cantores melhores",
-      "nenhuma",
-      "Sem sugestões.",
-      "que a restrição a vidros se aplicassem a todos os estendes, assim como para ambulantes",
-      "Sem sugestões.",
-      "Trazer o estande de culinária",
-      "Sem sugestões.",
-      "estender mais o festival",
-      "ampliar os stands para comércio de outro estados",
-      "mais espaço"
+      "Horários dos shows mais cedo e pontuais.",
+      "Dar mais visibilidade a artistas e músicos locais.",
+      "Cantores melhores.",
+      "Que a restrição a vidros se aplicasse a todos os estandes, assim como para ambulantes.",
+      "Trazer o estande de culinária.",
+      "Estender mais o festival.",
+      "Ampliar os estandes para comércio de outros estados.",
+      "Mais espaço.",
+      "Deixar a rua repleta de comércios.",
+      "Valorizar mais os músicos locais."
     ]
   }
 }
