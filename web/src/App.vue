@@ -23,70 +23,116 @@ onMounted(async () => {
 })
 
 
-const barRanking = (lista, cor = '#d97706', limite = 10) => {
-  const itens = [...(lista || [])].slice(0, limite).reverse()
-  return {
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    grid: { left: 12, right: 32, top: 8, bottom: 8, containLabel: true },
-    xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
-    yAxis: {
-      type: 'category',
-      data: itens.map((i) => i.label),
-      axisLabel: { width: 170, overflow: 'truncate', color: '#44403c' },
-    },
-    series: [
-      {
-        type: 'bar',
-        data: itens.map((i) => i.value),
-        itemStyle: { color: cor, borderRadius: [0, 6, 6, 0] },
-        label: { show: true, position: 'right', color: '#57534e', fontSize: 12 },
-      },
-    ],
-  }
+const formatarPct = (valor, total) => {
+  if (!total) return '0,0%'
+  return `${((valor / total) * 100).toFixed(1).replace('.', ',')}%`
 }
 
-
-const barProgressiva = (lista, cor = '#ea580c') => {
-  const itens = [...(lista || [])].reverse()
-  return {
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-    grid: { left: 12, right: 32, top: 8, bottom: 8, containLabel: true },
-    xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
-    yAxis: {
-      type: 'category',
-      data: itens.map((i) => i.label),
-      axisLabel: { width: 170, overflow: 'truncate', color: '#44403c' },
+const labelPctValor = (total, position = 'right') => ({
+  show: true,
+  position,
+  formatter: (p) =>
+    `{pct|${formatarPct(p.value, total)}} {val|(${Number(p.value).toLocaleString('pt-BR')})}`,
+  rich: {
+    pct: {
+      fontWeight: 'bold',
+      color: '#292524',
+      fontSize: 12,
     },
-    series: [
-      {
-        type: 'bar',
-        data: itens.map((i) => i.value),
-        itemStyle: { color: cor, borderRadius: [0, 6, 6, 0] },
-        label: { show: true, position: 'right', color: '#57534e', fontSize: 12 },
-      },
-    ],
-  }
-}
-
-const barVertical = (lista, cor = '#0d9488', sufixo = '') => ({
-  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-  grid: { left: 16, right: 16, top: 24, bottom: 24, containLabel: true },
-  xAxis: {
-    type: 'category',
-    data: (lista || []).map((i) => `${i.label}${sufixo}`),
-    axisLabel: { color: '#44403c' },
+    val: {
+      fontWeight: 'normal',
+      color: '#78716c',
+      fontSize: 12,
+    },
   },
-  yAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
-  series: [
-    {
-      type: 'bar',
-      barMaxWidth: 56,
-      data: (lista || []).map((i) => i.value),
-      itemStyle: { color: cor, borderRadius: [6, 6, 0, 0] },
-      label: { show: true, position: 'top', color: '#57534e', fontSize: 12 },
-    },
-  ],
 })
+
+const tooltipPctValor = (total) => ({
+  trigger: 'axis',
+  axisPointer: { type: 'shadow' },
+  formatter: (params) => {
+    const p = params[0]
+    return `${p.name}: <b>${formatarPct(p.value, total)}</b> (${Number(p.value).toLocaleString('pt-BR')})`
+  },
+})
+
+// Para rankings 
+const barRanking = (lista, cor = '#d97706', limite = 10) => {
+  const todos = lista || []
+  const total = todos.reduce((acc, i) => acc + i.value, 0)
+  const itens = [...todos].slice(0, limite).reverse()
+
+  return {
+    tooltip: tooltipPctValor(total),
+    grid: { left: 12, right: 95, top: 8, bottom: 8, containLabel: true },
+    xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
+    yAxis: {
+      type: 'category',
+      data: itens.map((i) => i.label),
+      axisLabel: { width: 170, overflow: 'truncate', color: '#44403c' },
+    },
+    series: [
+      {
+        type: 'bar',
+        data: itens.map((i) => i.value),
+        itemStyle: { color: cor, borderRadius: [0, 6, 6, 0] },
+        label: labelPctValor(total, 'right'),
+      },
+    ],
+  }
+}
+
+//faixa etária, renda, gasto, escolaridade, qtd pessoas
+const barProgressiva = (lista, cor = '#ea580c') => {
+  const todos = lista || []
+  const total = todos.reduce((acc, i) => acc + i.value, 0)
+  const itens = [...todos].reverse()
+
+  return {
+    tooltip: tooltipPctValor(total),
+    grid: { left: 12, right: 95, top: 8, bottom: 8, containLabel: true },
+    xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
+    yAxis: {
+      type: 'category',
+      data: itens.map((i) => i.label),
+      axisLabel: { width: 200, overflow: 'truncate', color: '#44403c' },
+    },
+    series: [
+      {
+        type: 'bar',
+        data: itens.map((i) => i.value),
+        itemStyle: { color: cor, borderRadius: [0, 6, 6, 0] },
+        label: labelPctValor(total, 'right'),
+      },
+    ],
+  }
+}
+
+// Barras verticais (Dias de visita)
+const barVertical = (lista, cor = '#0d9488', sufixo = '') => {
+  const todos = lista || []
+  const total = todos.reduce((acc, i) => acc + i.value, 0)
+
+  return {
+    tooltip: tooltipPctValor(total),
+    grid: { left: 16, right: 16, top: 32, bottom: 24, containLabel: true },
+    xAxis: {
+      type: 'category',
+      data: todos.map((i) => `${i.label}${sufixo}`),
+      axisLabel: { color: '#44403c' },
+    },
+    yAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
+    series: [
+      {
+        type: 'bar',
+        barMaxWidth: 56,
+        data: todos.map((i) => i.value),
+        itemStyle: { color: cor, borderRadius: [6, 6, 0, 0] },
+        label: labelPctValor(total, 'top'),
+      },
+    ],
+  }
+}
 
 const donut = (lista) => ({
   color: CORES,
