@@ -56,20 +56,30 @@ const tooltipPctValor = (total) => ({
   },
 })
 
-// Para rankings 
+const isMobile = () => window.innerWidth < 640
+
+// Para rankings (ordena do maior para o menor no topo)
 const barRanking = (lista, cor = '#d97706', limite = 10) => {
   const todos = lista || []
   const total = todos.reduce((acc, i) => acc + i.value, 0)
   const itens = [...todos].slice(0, limite).reverse()
+  const mobile = isMobile()
 
   return {
     tooltip: tooltipPctValor(total),
-    grid: { left: 12, right: 95, top: 8, bottom: 8, containLabel: true },
-    xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
+    grid: { left: 8, right: mobile ? 85 : 100, top: 8, bottom: 8, containLabel: true },
+    xAxis: { type: 'value', show: false },
     yAxis: {
       type: 'category',
       data: itens.map((i) => i.label),
-      axisLabel: { width: 170, overflow: 'truncate', color: '#44403c' },
+      axisLine: { lineStyle: { color: '#e7e5e4' } },
+      axisTick: { show: false },
+      axisLabel: {
+        width: mobile ? 110 : 170,
+        overflow: 'truncate',
+        color: '#44403c',
+        fontSize: mobile ? 11 : 12,
+      },
     },
     series: [
       {
@@ -82,20 +92,28 @@ const barRanking = (lista, cor = '#d97706', limite = 10) => {
   }
 }
 
-//faixa etária, renda, gasto, escolaridade, qtd pessoas
+// Para escalas progressivas (faixa etária, renda, gasto, escolaridade, qtd pessoas)
 const barProgressiva = (lista, cor = '#ea580c') => {
   const todos = lista || []
   const total = todos.reduce((acc, i) => acc + i.value, 0)
   const itens = [...todos].reverse()
+  const mobile = isMobile()
 
   return {
     tooltip: tooltipPctValor(total),
-    grid: { left: 12, right: 95, top: 8, bottom: 8, containLabel: true },
-    xAxis: { type: 'value', splitLine: { lineStyle: { color: '#f5f5f4' } } },
+    grid: { left: 8, right: mobile ? 85 : 100, top: 8, bottom: 8, containLabel: true },
+    xAxis: { type: 'value', show: false },
     yAxis: {
       type: 'category',
       data: itens.map((i) => i.label),
-      axisLabel: { width: 200, overflow: 'truncate', color: '#44403c' },
+      axisLine: { lineStyle: { color: '#e7e5e4' } },
+      axisTick: { show: false },
+      axisLabel: {
+        width: mobile ? 115 : 200,
+        overflow: 'truncate',
+        color: '#44403c',
+        fontSize: mobile ? 11 : 12,
+      },
     },
     series: [
       {
